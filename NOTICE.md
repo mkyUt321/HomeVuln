@@ -13,7 +13,7 @@ GitHub Pages で公開するデータは、次の公開データから必要な�
   CC0 1.0。CISA や DHS の推奨を意味しません。
 - **JVN iPedia 脆弱性対策情報データベース**（IPA、JPCERT/CC） — https://jvndb.jvn.jp/
   題名、概要、製品名を利用しています（題名と概要は合わせて300字までに短縮しています）。JVN の公式ツールではありません。
-  [FAQ](https://jvndb.jvn.jp/nav/jvndb_faq.html) は、引用、転載、再配布に特に制限を設けていないとし、利用時のメールでの連絡を求めています。商用利用は [MyJVN API 利用上の規約](https://jvndb.jvn.jp/apis/termsofuse.html) と同じ扱いで、同規約により内容の保証はなく、予告なく変更・終了されることがあります（2026年12月20日に確認）。
+  [FAQ](https://jvndb.jvn.jp/nav/jvndb_faq.html) は、引用、転載、再配布に特に制限を設けていないとし、利用時のメールでの連絡を求めています。
   2026年1月以降、NVD を元にした掲載の概要には、生成 AI による要約が使われています。
 
 ## CVE の記録
