@@ -11,9 +11,9 @@ GitHub Pages で公開するデータは、次の公開データから必要な�
   収録内容は NVD のデータを抽出・整形し、説明文を300字までに短縮したもので、NVD が提供するものではありません。
 - **CISA Known Exploited Vulnerabilities Catalog** — https://www.cisa.gov/known-exploited-vulnerabilities-catalog
   CC0 1.0。CISA や DHS の推奨を意味しません。
-- **JVN iPedia 脆弱性対策情報データベース**（IPA、JPCERT/CC） — https://jvndb.jvn.jp/
+- **JVN iPedia 脆弱性対策情報データベース**（IPA、JPCERT/CC） — https://jvn.jp/
   題名、概要、製品名を利用しています（題名と概要は合わせて300字までに短縮しています）。JVN の公式ツールではありません。
-  [FAQ](https://jvndb.jvn.jp/nav/jvndb_faq.html) は、引用、転載、再配布に特に制限を設けていないとし、利用時のメールでの連絡を求めています。
+  [FAQ](https://jvn.jp/contact/) は、引用、転載、再配布に特に制限を設けていないとし、利用時のメールでの連絡を求めています。
   2026年1月以降、NVD を元にした掲載の概要には、生成 AI による要約が使われています。
 
 ## CVE の記録
