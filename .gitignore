@@ -1,0 +1,14 @@
+# build outputs and downloaded data
+/work/
+/dist/
+*.exe
+*.out
+
+# secrets (private signing keys must live outside the repository)
+*.key
+api_key*
+.env
+
+# reports
+HomeVuln_*.html
+HomeVuln_*.json

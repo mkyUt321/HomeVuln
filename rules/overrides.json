@@ -1,0 +1,323 @@
+[
+  {
+    "id": "python",
+    "name": "^Python \\d+\\.\\d+\\.\\d+((a|b|rc)\\d+)?( \\((32|64)-bit\\))?$",
+    "publisher": "Python Software Foundation",
+    "products": ["python:python", "python_software_foundation:python"],
+    "version_from_name": "^Python (\\d+\\.\\d+\\.\\d+(?:(?:a|b|rc)\\d+)?)",
+    "note": "DisplayVersion は 3.14.150.0 のようなインストーラの版なので、名前の版を使う"
+  },
+  {
+    "id": "git",
+    "name": "^Git( version [0-9.]+)?$",
+    "publisher": "Git Development Community",
+    "products": ["git:git", "git-scm:git", "git_project:git", "git_for_windows_project:git_for_windows"],
+    "note": "NVD で複数の名前に分かれている"
+  },
+  {
+    "id": "edge",
+    "name": "^Microsoft Edge$",
+    "publisher": "Microsoft",
+    "products": ["microsoft:edge_chromium"],
+    "note": "microsoft:edge は旧 EdgeHTML の項目が中心"
+  },
+  {
+    "id": "microsoft-365-apps",
+    "name": "^(Microsoft 365 Apps|Microsoft 365 - |Microsoft Office 365)",
+    "publisher": "Microsoft",
+    "products": ["microsoft:365_apps"]
+  },
+  {
+    "id": "powershell-7",
+    "name": "^PowerShell 7",
+    "publisher": "Microsoft",
+    "products": ["microsoft:powershell"]
+  },
+  {
+    "id": "zoom",
+    "name": "^Zoom( Workplace)?( \\((32|64)-bit\\))?$",
+    "publisher": "^Zoom",
+    "products": ["zoom:workplace_desktop", "zoom:zoom", "zoom:meetings"]
+  },
+  {
+    "id": "steam",
+    "name": "^Steam$",
+    "publisher": "Valve",
+    "products": ["valvesoftware:steam_client"]
+  },
+  {
+    "id": "keepass",
+    "name": "^KeePass Password Safe ",
+    "publisher": "Dominik Reichl",
+    "products": ["keepass:keepass"]
+  },
+  {
+    "id": "filezilla-client",
+    "name": "^FileZilla( Client)? [0-9.]+$",
+    "publisher": "Tim Kosse",
+    "products": ["filezilla-project:filezilla_client", "filezilla:filezilla"]
+  },
+  {
+    "id": "teraterm",
+    "name": "^Tera Term( [0-9.]+)?$",
+    "publisher": "Tera ?Term",
+    "products": ["tera_term_project:tera_term"]
+  },
+  {
+    "id": "firefox-esr",
+    "name": "^Mozilla Firefox( [0-9.]+)? ESR",
+    "publisher": "Mozilla",
+    "products": ["mozilla:firefox_esr"]
+  },
+  {
+    "id": "acrobat-reader",
+    "name": "^Adobe Acrobat Reader",
+    "publisher": "Adobe",
+    "products": ["adobe:acrobat_reader", "adobe:acrobat_reader_dc"]
+  },
+  {
+    "id": "acrobat",
+    "name": "^Adobe Acrobat( DC)?( \\((32|64)-bit\\))?$",
+    "publisher": "Adobe",
+    "products": ["adobe:acrobat", "adobe:acrobat_dc", "adobe:acrobat_reader", "adobe:acrobat_reader_dc"],
+    "note": "Reader と Acrobat が同じ本体で、表示名が区別されないことがある"
+  },
+  {
+    "id": "brave",
+    "name": "^Brave$",
+    "publisher": "Brave",
+    "products": [
+      "brave:brave",
+      "getbrave:brave"
+    ],
+    "version_strip": "^\\d{3}\\.",
+    "note": "表示の版は「Chromiumのメジャー版.Braveの版」。NVDはBraveの版だけを使う"
+  },
+  {
+    "id": "anki",
+    "name": "^Anki$",
+    "publisher": "Damien Elmes|Ankitects",
+    "products": [
+      "ankitects:anki",
+      "ankiweb:anki"
+    ]
+  },
+  {
+    "id": "anyconnect",
+    "name": "^Cisco (Secure Client - AnyConnect VPN|AnyConnect Secure Mobility Client)$",
+    "publisher": "Cisco",
+    "products": [
+      "cisco:anyconnect_secure_mobility_client",
+      "cisco:secure_client"
+    ]
+  },
+  {
+    "id": "golang",
+    "name": "^Go Programming Language ",
+    "publisher": "go\\.dev|golang",
+    "products": [
+      "golang:go"
+    ]
+  },
+  {
+    "id": "jdk",
+    "name": "^Java\\(TM\\) SE Development Kit (9|[1-9]\\d)(\\.|\\b)",
+    "publisher": "Oracle",
+    "products": [
+      "oracle:jdk"
+    ],
+    "note": "8以前は版の書き方がNVDと違うので対象にしない"
+  },
+  {
+    "id": "powertoys",
+    "name": "^PowerToys",
+    "publisher": "Microsoft",
+    "products": [
+      "microsoft:powertoys"
+    ]
+  },
+  {
+    "id": "visual-studio-2019",
+    "name": "^Visual Studio (Community|Professional|Enterprise|Build Tools) 2019$",
+    "publisher": "Microsoft",
+    "products": [
+      "microsoft:visual_studio_2019"
+    ]
+  },
+  {
+    "id": "visual-studio-2022",
+    "name": "^Visual Studio (Community|Professional|Enterprise|Build Tools) 2022$",
+    "publisher": "Microsoft",
+    "products": [
+      "microsoft:visual_studio_2022"
+    ]
+  },
+  {
+    "id": "visual-studio-2026",
+    "name": "^Visual Studio (Community|Professional|Enterprise|Build Tools) 2026$",
+    "publisher": "Microsoft",
+    "products": [
+      "microsoft:visual_studio_2026"
+    ]
+  },
+  {
+    "id": "kindle",
+    "name": "^Amazon Kindle$",
+    "publisher": "Amazon",
+    "products": [
+      "amazon:kindle_for_pc"
+    ]
+  },
+  {
+    "id": "mattermost-desktop",
+    "name": "^Mattermost( Desktop)?( [0-9.]+)?$",
+    "publisher": "Mattermost",
+    "products": [
+      "mattermost:mattermost_desktop"
+    ],
+    "note": "mattermost:mattermost はサーバーを含む"
+  },
+  {
+    "id": "nextcloud-desktop",
+    "name": "^Nextcloud( Desktop)?$",
+    "publisher": "Nextcloud",
+    "products": [
+      "nextcloud:desktop"
+    ],
+    "note": "nextcloud:nextcloud はサーバー"
+  },
+  {
+    "id": "signal",
+    "name": "^Signal( [0-9.]+)?$",
+    "publisher": "Signal",
+    "products": [
+      "signal:signal-desktop"
+    ]
+  },
+  {
+    "id": "gitkraken",
+    "name": "^GitKraken( Desktop)?$",
+    "publisher": "GitKraken|Axosoft",
+    "products": [
+      "axosoft:gitkraken_desktop"
+    ]
+  },
+  {
+    "id": "nasm",
+    "name": "^NASM( [0-9.]+)?$",
+    "publisher": "NASM",
+    "products": [
+      "nasm:netwide_assembler"
+    ]
+  },
+  {
+    "id": "cloudflare-warp",
+    "name": "^Cloudflare (WARP|One Client)$",
+    "publisher": "Cloudflare",
+    "products": [
+      "cloudflare:warp"
+    ]
+  },
+  {
+    "id": "realvnc-viewer",
+    "name": "^(RealVNC|VNC) Viewer",
+    "publisher": "RealVNC",
+    "products": [
+      "realvnc:vnc_viewer",
+      "realvnc:realvnc"
+    ]
+  },
+  {
+    "id": "podman-desktop",
+    "name": "^Podman Desktop",
+    "publisher": "Red ?Hat",
+    "products": [
+      "linuxfoundation:podman_desktop"
+    ]
+  },
+  {
+    "id": "redis-windows",
+    "name": "^Redis on Windows",
+    "publisher": "MSOpenTech",
+    "products": [
+      "redis:redis",
+      "redislabs:redis"
+    ]
+  },
+  {
+    "id": "mongodb",
+    "name": "^MongoDB \\d+\\.\\d+",
+    "publisher": "MongoDB",
+    "products": [
+      "mongodb:mongodb"
+    ]
+  },
+  {
+    "id": "jetbrains-intellij",
+    "name": "^IntelliJ IDEA( Community| Ultimate)?( Edition)?( \\d{4}(\\.\\d+)+)?$",
+    "publisher": "JetBrains",
+    "products": [
+      "jetbrains:intellij_idea"
+    ],
+    "version_from_name": "(\\d{4}(?:\\.\\d+)+)",
+    "note": "表示の版はビルド番号なので、名前の版を使う。名前に版がなければ判定不能"
+  },
+  {
+    "id": "jetbrains-pycharm",
+    "name": "^PyCharm( Community| Professional)?( Edition)?( \\d{4}(\\.\\d+)+)?$",
+    "publisher": "JetBrains",
+    "products": [
+      "jetbrains:pycharm"
+    ],
+    "version_from_name": "(\\d{4}(?:\\.\\d+)+)"
+  },
+  {
+    "id": "temurin",
+    "name": "^Eclipse Temurin (JDK|JRE) .*?\\b(9|[1-9]\\d)\\.",
+    "publisher": "Eclipse|Adoptium",
+    "products": [
+      "oracle:openjdk"
+    ]
+  },
+  {
+    "id": "microsoft-openjdk",
+    "name": "^Microsoft Build of OpenJDK",
+    "publisher": "Microsoft",
+    "products": [
+      "oracle:openjdk"
+    ]
+  },
+  {
+    "id": "corretto",
+    "name": "^Amazon Corretto (9|[1-9]\\d)\\b",
+    "publisher": "Amazon",
+    "products": [
+      "amazon:corretto",
+      "oracle:openjdk"
+    ]
+  },
+  {
+    "id": "chrome-channels",
+    "name": "^Google Chrome (Beta|Dev|Canary)$",
+    "publisher": "Google",
+    "products": [
+      "google:chrome"
+    ]
+  },
+  {
+    "id": "r",
+    "name": "^R for Windows ?[0-9.]*$",
+    "publisher": "R Core Team",
+    "products": [
+      "r_project:r"
+    ]
+  },
+  {
+    "id": "jellyfin",
+    "name": "^Jellyfin Server( [0-9.]+)?$",
+    "publisher": "Jellyfin",
+    "products": [
+      "jellyfin:jellyfin"
+    ]
+  }
+]

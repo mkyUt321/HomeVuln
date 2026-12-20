@@ -1,0 +1,60 @@
+# タグ（v1.0.0 など）を付けると、Windows 用の exe と SBOM を作って Release に添付する。
+name: release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: go test ./...
+
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: 公開鍵があることを確認
+        run: ls keys/*.pub
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: ビルド
+        env:
+          GOOS: windows
+          GOARCH: amd64
+          CGO_ENABLED: "0"
+        run: |
+          url="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/"
+          go build -trimpath -ldflags "-s -w -X main.dataURL=$url -X main.version=${GITHUB_REF_NAME#v}" -o HomeVuln.exe ./cmd/homevuln
+          sha256sum HomeVuln.exe > HomeVuln.exe.sha256
+      - name: SBOM を作成
+        env:
+          GOOS: windows
+          GOARCH: amd64
+          CGO_ENABLED: "0"
+        run: |
+          # ツールはこの実行環境向けに入れ、部品は exe のビルドと同じ条件で調べる
+          env -u GOOS -u GOARCH go install github.com/CycloneDX/cyclonedx-gomod/cmd/cyclonedx-gomod@v1.12.0
+          "$(go env GOPATH)/bin/cyclonedx-gomod" app -json -licenses -std -main cmd/homevuln -output HomeVuln.exe.cdx.json .
+      - name: Release を作成
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" HomeVuln.exe HomeVuln.exe.sha256 HomeVuln.exe.cdx.json --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes

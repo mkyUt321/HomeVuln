@@ -1,0 +1,12 @@
+[
+  {"name": "7-Zip 24.09 (x64)", "publisher": "Igor Pavlov", "version": "24.09", "status": "affected", "products": ["7-zip:7-zip"], "cves": ["CVE-2025-53817"]},
+  {"name": "WinRAR 7.01 (64-bit)", "publisher": "win.rar GmbH", "version": "7.01.0", "status": "affected", "products": ["rarlab:winrar"], "cves": ["CVE-2025-8088"]},
+  {"name": "Git", "publisher": "The Git Development Community", "version": "2.47.1", "status": "affected", "products": ["git:git"], "cves": ["CVE-2025-48384"]},
+  {"name": "Google Chrome", "publisher": "Google LLC", "version": "100.0.0.0", "status": "affected", "products": ["google:chrome"], "cves": ["CVE-2022-1364"]},
+  {"name": "Google Chrome", "publisher": "Google LLC", "version": "150.0.0.0", "status": "affected", "products": ["google:chrome"], "cves": ["CVE-2026-141680"]},
+  {"name": "Python 3.14.0 (64-bit)", "publisher": "Python Software Foundation", "version": "3.14.150.0", "status": "affected", "products": ["python:python"], "cves": ["CVE-2025-13836"]},
+  {"name": "Microsoft Edge", "publisher": "Microsoft Corporation", "version": "141.0.3537.71", "status": "affected", "products": ["microsoft:edge_chromium"]},
+  {"name": "Brave", "publisher": "Brave Software Inc", "version": "140.1.30.0", "status": "affected", "products": ["brave:brave"], "cves": ["CVE-2022-47934"]},
+  {"name": "Python Launcher", "publisher": "Python Software Foundation", "version": "3.14.0", "status": "undetermined"},
+  {"name": "Google Chrome", "publisher": "Unrelated Vendor", "version": "100.0.0.0", "status": "undetermined"}
+]

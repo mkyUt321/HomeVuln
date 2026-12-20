@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeVuln 診断レポート</title>
+<style>
+body{font-family:"Yu Gothic UI",Meiryo,sans-serif;max-width:920px;margin:2em auto;padding:0 1em;line-height:1.7;color:#1d1d1f}
+h1{font-size:1.5em}h2{border-bottom:2px solid #ccc;margin-top:2em;font-size:1.2em}h3{margin:1.2em 0 .3em;font-size:1.05em}
+table{border-collapse:collapse;width:100%;font-size:.92em}td,th{border:1px solid #bbb;padding:3px 8px;text-align:left;vertical-align:top}
+.banner{padding:.6em 1em;border-radius:6px;margin:.6em 0}.caution{background:#fff3cd;border:1px solid #d9a400}
+.stale{background:#f8d7da;border:2px solid #b02a37;font-weight:bold}.note{background:#eef2f7}
+.counts{display:flex;gap:1em;flex-wrap:wrap}.counts div{border:1px solid #bbb;border-radius:6px;padding:.4em 1.2em;text-align:center}
+.counts b{display:block;font-size:1.6em}.kev{color:#b02a37;font-weight:bold}.ai{border-left:4px solid #6a4bbc;background:#f5f2fc;padding:.3em 1em}
+small{color:#555}
+</style>
+</head>
+<body>
+<h1>HomeVuln 診断レポート</h1>
+<small>作成 {{date .CreatedAt}} ／ データ確認 {{date .Data.CheckedAt}} ／ {{.Tool}}</small>
+{{if .Freshness.Messages}}<div class="banner {{if eq .Freshness.Level "stale"}}stale{{else if eq .Freshness.Level "caution"}}caution{{else}}note{{end}}">{{range .Freshness.Messages}}<div>{{.}}</div>{{end}}</div>{{end}}
+
+<div class="counts">
+<div>検出したソフト<b>{{.Summary.Detected}}</b></div>
+<div>影響あり<b>{{.Summary.Affected}}</b></div>
+<div>該当なし<b>{{.Summary.NotAffected}}</b></div>
+<div>判定不能<b>{{.Summary.Undetermined}}</b></div>
+</div>
+<div class="banner note">このレポートは参考情報です。問題がないことを保証するものではありません。判定不能のソフトは、安全とは限りません。</div>
+
+<h2>今すぐやること</h2>
+{{if .Affected}}<ol>{{range .Affected}}<li><b>{{.App.Name}}</b>: {{.Action}}{{if .KEVCount}} <span class="kev">（悪用が確認されています）</span>{{end}}</li>{{end}}</ol>
+{{else}}<p>影響があると確定できたソフトはありません。判定不能の一覧も確認してください。</p>{{end}}
+
+{{if .Affected}}<h2>影響があるソフト</h2>
+{{range .Affected}}
+<h3>{{.App.Name}} <small>版 {{.Version}}（{{join .Products ", "}}）</small></h3>
+<p>該当するCVE {{len .Findings}}件 ／ 最大CVSS {{score .MaxCVSS}}{{if .KEVCount}} ／ <span class="kev">悪用確認済み(KEV) {{.KEVCount}}件</span>{{end}}{{if .Unknown}} ／ ほかに判定できないCVE {{.Unknown}}件{{end}}<br>
+対処: {{.Action}}</p>
+{{with .Explanation}}<div class="ai"><small>AIによる参考説明（根拠: {{join .Refs ", "}}）。内容は元の情報で確認してください。</small>
+<p><b>概要</b> {{.Overview}}</p><p><b>想定される影響</b> {{.Impact}}</p><p><b>対策</b> {{.Action}}</p></div>{{end}}
+<table><tr><th>CVE</th><th>CVSS</th><th>悪用</th><th>修正版</th><th>JVN</th></tr>
+{{range top .Findings}}<tr><td><a href="https://nvd.nist.gov/vuln/detail/{{.CVE}}" rel="noreferrer noopener">{{.CVE}}</a></td><td>{{score .Score}}</td><td>{{if .KEV}}<span class="kev">確認済み</span>{{end}}</td><td>{{if .Fixed}}{{.Fixed}}{{else}}-{{end}}</td><td>{{.JVN}}</td></tr>
+{{end}}</table>
+{{with rest .Findings}}<small>ほか {{.}} 件（すべての一覧はJSONレポートにあります）</small>{{end}}
+{{end}}{{end}}
+
+{{if .Undetermined}}<h2>判定できなかったソフト</h2>
+{{range .Groups}}<h3>{{.Text}}（{{len .Results}}件）</h3>
+<table><tr><th>ソフト</th><th>版</th><th>発行元</th><th>補足</th></tr>
+{{range .Results}}<tr><td>{{.App.Name}}</td><td>{{.App.Version}}</td><td>{{.App.Publisher}}</td><td>{{if .Unknown}}判定できないCVE {{.Unknown}}件{{if .UnknownKEV}} <span class="kev">（うち悪用確認済み {{.UnknownKEV}}件）</span>{{end}}{{end}}</td></tr>
+{{end}}</table>{{end}}{{end}}
+
+{{if .NotAffected}}<h2>収録データ上は該当がないソフト</h2>
+<table><tr><th>ソフト</th><th>版</th><th>製品</th><th>補足</th></tr>
+{{range .NotAffected}}<tr><td>{{.App.Name}}</td><td>{{.Version}}</td><td>{{join .Products ", "}}</td><td>{{if .Unknown}}版の条件を確認できない古いCVE {{.Unknown}}件を除く{{end}}</td></tr>
+{{end}}</table>{{end}}
+
+<h2>データと限界</h2>
+<ul>
+<li>収録: {{.Data.FirstYear}}〜{{.Data.LastYear}}年のCVE {{.Data.CVEs}}件。うち {{.Data.NoCPE}}件は製品情報がないため、照合できません。</li>
+<li>Windows本体、ストアアプリ、ネットワーク機器は診断していません。</li>
+{{range .Data.Sources}}<li>{{.Name}}: 最終更新 {{date .Updated}}</li>{{end}}
+{{if .AI.Note}}<li>AI: {{.AI.Note}}</li>{{end}}
+{{if .AI.Used}}<li>AIの説明: {{.AI.Provider}} / {{.AI.Model}}</li>{{end}}
+</ul>
+<p>{{range .Data.Notices}}{{.}}<br>{{end}}</p>
+</body>
+</html>
