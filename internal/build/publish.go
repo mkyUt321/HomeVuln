@@ -43,7 +43,7 @@ var DefaultSources = Sources{
 var Notices = []string{
 	"This product uses data from the NVD but is not endorsed or certified by the NVD. Source data: National Vulnerability Database, National Institute of Standards and Technology (NIST). HomeVuln has filtered and reformatted it and shortened descriptions, so this is not NVD-provided content.",
 	"CISA Known Exploited Vulnerabilities Catalog (CC0 1.0).",
-	"脆弱性対策情報データベース JVN iPedia (https://jvndb.jvn.jp/) の情報を利用しています。",
+	"脆弱性対策情報データベース JVN iPedia (https://jvn.jp/) の情報を、抽出し300字までに短縮して利用しており、原文そのままではありません。生成AIによる解説を使った場合、その解説は JVN iPedia などの情報を生成AIが要約・加工したものです。",
 }
 
 // cveLicense は CVE の利用条件（https://www.cve.org/Legal/TermsOfUse）。

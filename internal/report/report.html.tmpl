@@ -38,7 +38,7 @@ small{color:#555}
 <h3>{{.App.Name}} <small>版 {{.Version}}（{{join .Products ", "}}）</small></h3>
 <p>該当するCVE {{len .Findings}}件 ／ 最大CVSS {{score .MaxCVSS}}{{if .KEVCount}} ／ <span class="kev">悪用確認済み(KEV) {{.KEVCount}}件</span>{{end}}{{if .Unknown}} ／ ほかに判定できないCVE {{.Unknown}}件{{end}}<br>
 対処: {{.Action}}</p>
-{{with .Explanation}}<div class="ai"><small>AIによる参考説明（根拠: {{join .Refs ", "}}）。内容は元の情報で確認してください。</small>
+{{with .Explanation}}<div class="ai"><small>AIによる参考説明（根拠: {{join .Refs ", "}}）。JVN iPedia などの情報を生成AIが要約・加工したもので、原文そのままではありません。内容は元の情報で確認してください。</small>
 <p><b>概要</b> {{.Overview}}</p><p><b>想定される影響</b> {{.Impact}}</p><p><b>対策</b> {{.Action}}</p></div>{{end}}
 <table><tr><th>CVE</th><th>CVSS</th><th>悪用</th><th>修正版</th><th>JVN</th></tr>
 {{range top .Findings}}<tr><td><a href="https://nvd.nist.gov/vuln/detail/{{.CVE}}" rel="noreferrer noopener">{{.CVE}}</a></td><td>{{score .Score}}</td><td>{{if .KEV}}<span class="kev">確認済み</span>{{end}}</td><td>{{if .Fixed}}{{.Fixed}}{{else}}-{{end}}</td><td>{{.JVN}}</td></tr>
